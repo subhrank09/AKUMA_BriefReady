@@ -374,6 +374,16 @@ Contributions, suggestions, and bug reports are welcome.
 4. Push your branch: `git push origin feature/your-feature`.
 5. Open a pull request.
 
+## 👥 Team & Contributors
+
+Built collaboratively by the AKUMA team.
+
+| Team Member | Workstream |
+|---|---|
+| Kumkum Kumari | Frontend |
+| Subhrank Priya | Backend |
+| Dipal Raj | AI and QA |
+
 ## 📄 License
 
 No license has been specified for this repository yet. All rights are reserved unless a license is added.
