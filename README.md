@@ -1,115 +1,157 @@
+<div align="center">
+
 # AKUMA — BriefReady
 
-**Turn unstructured client requests into clear, review-ready project
-briefs.**
+### From client conversations to project clarity.
 
-AKUMA (BriefReady) is an AI-powered requirements analysis platform for
-freelancers and project teams. It analyzes client requests, extracts
-project requirements, identifies missing information, generates
-clarification questions, and creates an editable project brief that can
-be reviewed, finalized, and exported as a PDF.
+**Transform unstructured client requests into clear, structured, review-ready project briefs with AI.**
 
-**Live application:** https://akuma-brief-ready.vercel.app/  
-**Backend API:** https://briefready-api-v0og.onrender.com/  
-**API documentation:** https://briefready-api-v0og.onrender.com/docs
+<p>
+  <a href="https://akuma-brief-ready.vercel.app/"><strong>🚀 Launch App</strong></a>
+  &nbsp;·&nbsp;
+  <a href="https://briefready-api-v0og.onrender.com/docs"><strong>📘 Explore API</strong></a>
+  &nbsp;·&nbsp;
+  <a href="#-getting-started"><strong>⚙️ Run Locally</strong></a>
+</p>
 
-------------------------------------------------------------------------
+<p>
+  <img src="https://img.shields.io/badge/Status-Live-brightgreen?style=for-the-badge" alt="Live status">
+  <img src="https://img.shields.io/badge/Frontend-React%2019-61DAFB?style=for-the-badge&logo=react&logoColor=black" alt="React 19">
+  <img src="https://img.shields.io/badge/Backend-FastAPI-009688?style=for-the-badge&logo=fastapi&logoColor=white" alt="FastAPI">
+  <img src="https://img.shields.io/badge/AI-Groq-orange?style=for-the-badge" alt="Groq">
+</p>
 
-## Overview
+<p>
+  <a href="https://akuma-brief-ready.vercel.app/">
+    <img src="https://img.shields.io/badge/OPEN%20LIVE%20APPLICATION-Visit%20AKUMA-4F46E5?style=for-the-badge" alt="Open AKUMA">
+  </a>
+</p>
 
-Client requirements often arrive as informal messages with incomplete
-scope, unclear expectations, and missing technical details. AKUMA helps
-turn those conversations into a structured project document through an
-AI-assisted workflow.
+</div>
 
-### How it works
+---
 
-1.  **Submit a client request** — Paste the client’s project
-    description.
-2.  **Analyze requirements** — AI extracts the project context and
-    identifies information gaps.
-3.  **Clarify or skip** — Answer the generated questions, or skip the
-    questionnaire and proceed with the initial brief.
-4.  **Review and edit** — Inspect and modify the generated project
-    brief.
-5.  **Confirm and export** — Finalize the brief and download the PDF.
+## ✨ What is AKUMA?
 
-## Features
+Client requirements rarely arrive as complete specifications. They often start as messages, rough ideas, or conversations with missing details.
 
-- AI-powered analysis of unstructured client requests.
-- Structured extraction of project requirements.
-- Detection of missing or ambiguous information.
-- Generated clarification questionnaire with required and optional
-  questions.
-- Downloadable client questionnaire PDF.
-- Share and copy questionnaire questions using browser capabilities.
-- Skip-questionnaire workflow for requests with sufficient detail.
-- Editable project brief before final confirmation.
-- PDF export of the finalized project brief.
-- Persistent project sessions using Supabase.
+**AKUMA (BriefReady)** turns those requests into organized project documentation. It uses an AI-assisted workflow to understand the request, identify information gaps, ask focused clarification questions, and generate an editable project brief.
 
-## Project Brief Output
+Whether you are a freelancer clarifying a new client project or a team defining project scope, AKUMA helps make expectations easier to understand before development begins.
 
-Each generated brief can include:
+## 🎯 The workflow
 
-- Project title and overview
-- Project category
-- Functional requirements
-- Non-functional requirements
-- Deliverables
-- Assumptions
-- Constraints
-- Acceptance criteria
-
-## Technology Stack
-
-| Layer            | Technologies                                             |
-|------------------|----------------------------------------------------------|
-| Frontend         | React 19, Vite, Tailwind CSS, React Router, Lucide React |
-| Backend          | Python, FastAPI, Pydantic, Uvicorn                       |
-| AI               | Groq API, OpenAI-compatible client                       |
-| Database         | Supabase                                                 |
-| PDF generation   | ReportLab                                                |
-| Frontend hosting | Vercel                                                   |
-| Backend hosting  | Render                                                   |
-
-## Architecture
-
-``` text
-Client / Freelancer
-       |
-       v
-React + Vite Frontend (Vercel)
-       |
-       | HTTP / JSON
-       v
-FastAPI Backend (Render)
-       |
-       +--------------------+
-       |                    |
-       v                    v
-Groq AI Pipeline         Supabase
-       |                 Project data
-       v
-Structured Project Brief
-       |
-       v
-PDF Export
+```mermaid
+flowchart TD
+    A([Paste client request]) --> B[AI analyzes the request]
+    B --> C[Extract requirements and detect gaps]
+    C --> D{Need clarification?}
+    D -->|Yes| E[Generate client questionnaire]
+    E --> F[Answer and submit questions]
+    F --> G[Generate refined project brief]
+    D -->|Skip questionnaire| H[Use initial project brief]
+    G --> I[Review and edit]
+    H --> I
+    I --> J[Confirm final brief]
+    J --> K([Download PDF])
 ```
 
-## Live Deployment
+## 🚀 Explore the features
 
-| Component        | URL                                           |
-|------------------|-----------------------------------------------|
-| Frontend         | https://akuma-brief-ready.vercel.app/         |
-| Backend          | https://briefready-api-v0og.onrender.com/     |
-| Swagger API docs | https://briefready-api-v0og.onrender.com/docs |
+<details open>
+<summary><strong>🧠 AI-powered requirement analysis</strong></summary>
 
-The backend is hosted on Render and the frontend is deployed on Vercel.
-On free hosting tiers, the first backend request after a period of
-inactivity may take longer while the service starts.
+- Understands unstructured client descriptions.
+- Extracts project context and requirements.
+- Detects missing or ambiguous information.
+- Organizes the analysis into structured data.
 
-## Run Locally
+</details>
+
+<details>
+<summary><strong>💬 Intelligent clarification questionnaire</strong></summary>
+
+- Generates focused clarification questions.
+- Supports required and optional questions.
+- Lets users copy all questions together.
+- Supports sharing through the browser's native share feature when available.
+- Generates a downloadable questionnaire PDF.
+
+</details>
+
+<details>
+<summary><strong>⏭️ Skip questionnaire when details are sufficient</strong></summary>
+
+Already have enough information? Skip the clarification step and proceed directly to the initial project brief for review.
+
+</details>
+
+<details>
+<summary><strong>📝 Review and edit the project brief</strong></summary>
+
+Review and update the generated project title, overview, requirements, deliverables, assumptions, constraints, and acceptance criteria before final confirmation.
+
+</details>
+
+<details>
+<summary><strong>📄 Finalize and export</strong></summary>
+
+Confirm the project brief and download a clean PDF for sharing and project documentation.
+
+</details>
+
+## 🧾 What does the brief contain?
+
+| Section | What it captures |
+|---|---|
+| Project overview | Purpose, context, and goals |
+| Functional requirements | Features and expected behavior |
+| Non-functional requirements | Performance, usability, security, and quality expectations |
+| Deliverables | Expected outputs and project components |
+| Assumptions | Details treated as valid unless clarified |
+| Constraints | Known limitations and boundaries |
+| Acceptance criteria | Conditions used to determine completion |
+
+## 🖥️ Live application
+
+| Service | Link |
+|---|---|
+| **AKUMA Frontend** | [akuma-brief-ready.vercel.app](https://akuma-brief-ready.vercel.app/) |
+| **Backend API** | [briefready-api-v0og.onrender.com](https://briefready-api-v0og.onrender.com/) |
+| **Interactive API docs** | [Swagger UI](https://briefready-api-v0og.onrender.com/docs) |
+| **OpenAPI schema** | [openapi.json](https://briefready-api-v0og.onrender.com/openapi.json) |
+
+> **Deployment note:** The frontend is hosted on Vercel and the API on Render. On free hosting tiers, the first backend request after inactivity may take longer while the service wakes up.
+
+## 🧰 Technology stack
+
+<div align="center">
+
+| Area | Tools |
+|---|---|
+| Frontend | React 19 · Vite · Tailwind CSS · React Router · Lucide React |
+| Backend | Python · FastAPI · Pydantic · Uvicorn |
+| AI integration | Groq API · OpenAI-compatible client |
+| Database | Supabase |
+| PDF generation | ReportLab |
+| Deployment | Vercel · Render |
+
+</div>
+
+## 🏗️ System architecture
+
+```mermaid
+flowchart LR
+    U[User] --> FE[React + Vite<br/>Vercel]
+    FE -->|HTTP / JSON| API[FastAPI<br/>Render]
+    API --> AI[Groq AI pipeline]
+    API <--> DB[(Supabase)]
+    AI --> DOC[Structured project brief]
+    DOC --> PDF[PDF generation]
+    PDF --> FE
+```
+
+## ⚡ Getting started
 
 ### Prerequisites
 
@@ -120,125 +162,130 @@ inactivity may take longer while the service starts.
 
 ### 1. Clone the repository
 
-``` bash
+```bash
 git clone https://github.com/subhrank09/AKUMA_BriefReady.git
 cd AKUMA_BriefReady
 ```
 
 ### 2. Set up the backend
 
-``` bash
+```bash
 cd Backend
 python -m venv .venv
 ```
 
-Activate the virtual environment.
+Activate the virtual environment:
 
 **Windows PowerShell**
-
-``` powershell
+```powershell
 .venv\Scripts\Activate.ps1
 ```
 
 **macOS / Linux**
-
-``` bash
+```bash
 source .venv/bin/activate
 ```
 
 Install dependencies:
 
-``` bash
+```bash
 python -m pip install -r requirements.txt
 ```
 
-Create a `Backend/.env` file and add the Supabase and Groq configuration
-using the exact variable names expected by `Backend/config.py`.
+Create `Backend/.env` and provide the Groq and Supabase settings using the exact variable names expected by `Backend/config.py`.
 
-Start the backend:
+Start the API:
 
-``` bash
+```bash
 uvicorn main:app --reload --host 127.0.0.1 --port 8000
 ```
 
-Backend API documentation:
-
-http://127.0.0.1:8000/docs
+API documentation: [http://127.0.0.1:8000/docs](http://127.0.0.1:8000/docs)
 
 ### 3. Set up the frontend
 
 Open a second terminal:
 
-``` bash
+```bash
 cd Frontend
 npm install
 ```
 
 Create `Frontend/.env`:
 
-``` env
+```env
 VITE_API_BASE_URL=http://127.0.0.1:8000
 ```
 
 Start the frontend:
 
-``` bash
+```bash
 npm run dev
 ```
 
-Open the local application:
+Open [http://localhost:5173](http://localhost:5173).
 
-http://localhost:5173
+## 🔐 Environment configuration
 
-## Environment Variables
+<details>
+<summary><strong>Frontend environment variable</strong></summary>
 
-### Frontend
+| Variable | Purpose |
+|---|---|
+| `VITE_API_BASE_URL` | Base URL of the FastAPI backend |
 
-| Variable            | Purpose                  | Local value             |
-|---------------------|--------------------------|-------------------------|
-| `VITE_API_BASE_URL` | FastAPI backend base URL | `http://127.0.0.1:8000` |
+Local:
 
-For the deployed Vercel project, set:
+```env
+VITE_API_BASE_URL=http://127.0.0.1:8000
+```
 
-``` env
+Production (Vercel):
+
+```env
 VITE_API_BASE_URL=https://briefready-api-v0og.onrender.com
 ```
 
-### Backend
+</details>
 
-Configure the Groq and Supabase credentials using the variable names
-defined in `Backend/config.py`. Add production secrets through the
-Render environment settings.
+<details>
+<summary><strong>Backend environment variables</strong></summary>
 
-**Security:** Never commit `.env` files, Groq API keys, Supabase
-service-role keys, or other private credentials. Do not expose backend
-secrets through `VITE_` variables.
+Configure the Groq API and Supabase credentials using the variable names defined in `Backend/config.py`. Add production secrets through Render's Environment settings.
 
-## API Endpoints
+**Security checklist**
 
-| Method | Endpoint                                        | Description                                   |
-|--------|-------------------------------------------------|-----------------------------------------------|
-| `GET`  | `/`                                             | API status                                    |
-| `GET`  | `/health`                                       | Health check                                  |
-| `POST` | `/api/analyze`                                  | Analyze a client request                      |
-| `GET`  | `/api/projects`                                 | List saved projects                           |
-| `GET`  | `/api/projects/{session_id}`                    | Retrieve a project                            |
-| `GET`  | `/api/projects/{session_id}/questions`          | Retrieve clarification questions              |
-| `GET`  | `/api/projects/{session_id}/questions/download` | Download questionnaire PDF                    |
-| `POST` | `/api/projects/{session_id}/use-initial-brief`  | Skip clarifications and use the initial brief |
-| `POST` | `/api/clarifications/{session_id}`              | Submit clarification answers                  |
-| `POST` | `/api/projects/{session_id}/generate-brief`     | Generate the refined brief                    |
-| `GET`  | `/api/projects/{session_id}/document`           | Retrieve the project document                 |
-| `PUT`  | `/api/projects/{session_id}/document`           | Save brief edits                              |
-| `POST` | `/api/projects/{session_id}/finalize`           | Finalize the brief                            |
-| `GET`  | `/api/projects/{session_id}/download`           | Download project brief PDF                    |
+- [ ] Keep `.env` files out of Git.
+- [ ] Never expose Groq API keys in frontend code.
+- [ ] Never expose Supabase service-role keys in `VITE_` variables.
+- [ ] Store production secrets in Render environment settings.
 
-For full request and response schemas, visit the [interactive API
-documentation](https://briefready-api-v0og.onrender.com/docs).
+</details>
 
-## Repository Structure
+## 🔌 API reference
 
-``` text
+| Method | Endpoint | Purpose |
+|---|---|---|
+| `GET` | `/` | API status |
+| `GET` | `/health` | Health check |
+| `POST` | `/api/analyze` | Analyze a client request |
+| `GET` | `/api/projects` | List saved projects |
+| `GET` | `/api/projects/{session_id}` | Retrieve a project |
+| `GET` | `/api/projects/{session_id}/questions` | Get clarification questions |
+| `GET` | `/api/projects/{session_id}/questions/download` | Download questionnaire PDF |
+| `POST` | `/api/projects/{session_id}/use-initial-brief` | Skip clarifications and use initial brief |
+| `POST` | `/api/clarifications/{session_id}` | Submit clarification answers |
+| `POST` | `/api/projects/{session_id}/generate-brief` | Generate refined brief |
+| `GET` | `/api/projects/{session_id}/document` | Retrieve project document |
+| `PUT` | `/api/projects/{session_id}/document` | Save brief edits |
+| `POST` | `/api/projects/{session_id}/finalize` | Finalize the brief |
+| `GET` | `/api/projects/{session_id}/download` | Download final brief PDF |
+
+Explore request and response schemas in the [interactive Swagger documentation](https://briefready-api-v0og.onrender.com/docs).
+
+## 📁 Project structure
+
+```text
 AKUMA_BriefReady/
 ├── Backend/
 │   ├── tests/
@@ -270,53 +317,77 @@ AKUMA_BriefReady/
     └── vite.config.js
 ```
 
-## Deployment
+## ☁️ Deployment
 
-### Frontend — Vercel
+<details>
+<summary><strong>Deploy the frontend to Vercel</strong></summary>
 
-1.  Import the GitHub repository into Vercel.
-2.  Set the root directory to `Frontend`.
-3.  Select the Vite framework preset.
-4.  Set the build command to `npm run build`.
-5.  Set the output directory to `dist`.
-6.  Add `VITE_API_BASE_URL` with the Render backend URL.
-7.  Deploy or redeploy after changing environment variables.
+1. Import the GitHub repository into Vercel.
+2. Set **Root Directory** to `Frontend`.
+3. Select the Vite framework preset.
+4. Build command: `npm run build`.
+5. Output directory: `dist`.
+6. Add `VITE_API_BASE_URL` with the Render backend URL.
+7. Deploy or redeploy after changing environment variables.
 
-### Backend — Render
+</details>
 
-1.  Create a web service connected to the GitHub repository.
-2.  Set the root directory to `Backend`.
-3.  Set the build command to `pip install -r requirements.txt`.
-4.  Set the start command to
-    `uvicorn main:app --host 0.0.0.0 --port $PORT`.
-5.  Add the required Groq and Supabase environment variables.
-6.  Configure FastAPI CORS to allow the deployed Vercel frontend domain.
+<details>
+<summary><strong>Deploy the backend to Render</strong></summary>
 
-## Workflow Notes
+1. Create a web service connected to the GitHub repository.
+2. Set **Root Directory** to `Backend`.
+3. Build command: `pip install -r requirements.txt`.
+4. Start command: `uvicorn main:app --host 0.0.0.0 --port $PORT`.
+5. Add the required Groq and Supabase environment variables.
+6. Configure FastAPI CORS to allow the deployed Vercel frontend domain.
 
-- Skipping the questionnaire proceeds with the initial generated brief;
-  it does not create client answers.
-- Questionnaire sharing uses the browser’s native share feature when
-  available, with a clipboard fallback. It does not currently create a
-  public client-response link.
-- The final project brief can be downloaded as a PDF after it has been
-  prepared and confirmed.
+</details>
 
-## Contributing
+## 🧪 Test the main workflows
 
-Suggestions, bug reports, and improvements are welcome.
+Use this checklist to verify the application after deployment:
 
-1.  Fork the repository.
-2.  Create a branch: `git checkout -b feature/your-feature`.
-3.  Commit your changes: `git commit -m "Add: your feature"`.
-4.  Push your branch: `git push origin feature/your-feature`.
-5.  Open a pull request.
+- [ ] Open the live frontend.
+- [ ] Submit a sample client request.
+- [ ] Verify AI analysis and requirement extraction.
+- [ ] Test the questionnaire workflow.
+- [ ] Download, copy, and try sharing the questionnaire.
+- [ ] Test the skip-questionnaire workflow.
+- [ ] Edit and save the generated brief.
+- [ ] Confirm the final brief.
+- [ ] Download the final PDF.
 
-## License
+## ⚠️ Current workflow notes
 
-No license has been specified for this repository yet. All rights are
-reserved unless a license is added.
+- Skipping the questionnaire uses the initial generated brief; it does not create clarification answers.
+- Questionnaire sharing uses the browser's native share feature when supported, with a clipboard fallback. It does not currently create a public client-response link.
+- The final project brief PDF is available after the brief has been prepared and confirmed.
 
-------------------------------------------------------------------------
+## 🤝 Contributing
 
-**AKUMA — From client conversations to project clarity.**
+Contributions, suggestions, and bug reports are welcome.
+
+1. Fork the repository.
+2. Create a branch: `git checkout -b feature/your-feature`.
+3. Commit your changes: `git commit -m "Add: your feature"`.
+4. Push your branch: `git push origin feature/your-feature`.
+5. Open a pull request.
+
+## 📄 License
+
+No license has been specified for this repository yet. All rights are reserved unless a license is added.
+
+---
+
+<div align="center">
+
+### AKUMA — BriefReady
+
+**Less ambiguity. Better requirements. Clearer projects.**
+
+[🌐 Open the application](https://akuma-brief-ready.vercel.app/) · [📘 API documentation](https://briefready-api-v0og.onrender.com/docs)
+
+<sub>Built to make project discovery and scope definition easier.</sub>
+
+</div>
