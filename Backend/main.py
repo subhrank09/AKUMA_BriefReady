@@ -2,6 +2,7 @@
 # main.py
 
 import logging
+import os
 from datetime import datetime, timezone
 from typing import Dict
 from uuid import UUID
@@ -50,15 +51,30 @@ app = FastAPI(
 # CORS CONFIGURATION
 # =====================================================
 
+# Set FRONTEND_URL on Render to your deployed Vercel URL, for example:
+# https://akuma-briefready.vercel.app
+# FRONTEND_URLS can contain multiple comma-separated frontend URLs.
+frontend_origins = {
+    "http://localhost:5173",
+    "http://127.0.0.1:5173",
+}
+
+for env_name in ("FRONTEND_URL", "FRONTEND_URLS"):
+    configured_urls = os.getenv(env_name, "")
+    frontend_origins.update(
+        url.strip().rstrip("/")
+        for url in configured_urls.split(",")
+        if url.strip()
+    )
+
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=[
-        "http://localhost:5173",
-        "http://127.0.0.1:5173"
-    ],
+    allow_origins=sorted(frontend_origins),
+    # Allows Vercel preview deployments as well as the production domain.
+    allow_origin_regex=r"https://[a-zA-Z0-9-]+([.][a-zA-Z0-9-]+)*[.]vercel[.]app",
     allow_credentials=True,
     allow_methods=["*"],
-    allow_headers=["*"]
+    allow_headers=["*"],
 )
 
 
@@ -1303,7 +1319,7 @@ if __name__ == "__main__":
 
     uvicorn.run(
         "main:app",
-        host="127.0.0.1",
-        port=8000,
-        reload=True
+        host="0.0.0.0",
+        port=int(os.getenv("PORT", "8000")),
+        reload=False,
     )
